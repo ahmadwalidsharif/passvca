@@ -52,3 +52,10 @@ footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margi
 :focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .notice{background:var(--warn);border:1px solid #e6cf85;border-radius:8px;padding:10px 12px;font-size:.95rem}
 .examlist{display:grid;gap:10px}.nav .btn,.rev+.btn{margin-right:8px}
+
+/* Study pages */
+.links { padding-left: 1.2rem; }
+.links li { margin: .35rem 0; }
+.q { border-top: 1px solid #ddd; padding: .6rem 0; }
+.q h3 { font-size: 1.05rem; margin: .4rem 0; }
+.cta { margin: 1.5rem 0; }

@@ -3,10 +3,18 @@
 import html
 import json
 import shutil
+import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 SRC = Path(__file__).parent / "src"
+sys.path.insert(0, str(Path(__file__).parent))
+from content import GUIDES, KEY_POINTS, LABELS, SPLIT  # noqa: E402
+
+SITE = "https://ahmadwalidsharif.github.io/passvca"
+# Public IndexNow key: lets the site tell Bing and other search engines about new pages.
+INDEXNOW_KEY = "1f624351fc5e1930e577ebf3a04212ea"
 BRAND = "PassVCA"
 # Set to the checkout address once the paid pack is listed; empty shows "coming soon".
 CHECKOUT_URL = "https://walidsharif1.gumroad.com/l/uxjav"
@@ -136,6 +144,7 @@ PAGE = """<!doctype html>
 <div id="app"><noscript>JavaScript is needed to take the practice exam.</noscript></div>
 <h2>{faq_title}</h2>
 {faq}
+{study}
 </main>
 <footer><p>{disclaimer}</p></footer>
 <script>window.VCA_LANG={lang_js};window.VCA_UI={ui};window.VCA_CONFIG={config};</script>
@@ -168,6 +177,91 @@ INDEX = """<!doctype html>
 """
 
 
+SUB = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="logo" href="../../">{brand}</a><nav class="langs"><a href="../">{home}</a></nav></header>
+<main>
+<h1>{h1}</h1>
+{body}
+<p class="notice" role="note">{notice}</p>
+<div class="cta"><a class="btn" href="../">{cta}</a><p>{cta_text}</p>{pack}</div>
+{study}
+</main>
+<footer><p>{disclaimer}</p></footer>
+</body>
+</html>
+"""
+
+
+def slugify(text):
+    text = text.replace("ł", "l").replace("Ł", "L")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return "-".join("".join(ch.lower() if ch.isalnum() else " " for ch in text).split())
+
+
+def load_bank():
+    """Reads the free question bank by running questions.js in Node."""
+    js = "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.VCA_EXAMS[1]))"
+    res = subprocess.run(["node", "-e", js, str((SRC / "questions.js").resolve())],
+                         capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
+
+
+def topic_slug(code, i):
+    return "vca-" + slugify(TOPICS[code][i])
+
+
+def study_links(code, prefix, bank):
+    """Lists of topic pages and guides, linked relative to `prefix`."""
+    lab = LABELS[code]
+    topics = "".join(f'<li><a href="{prefix}{topic_slug(code, i)}/">{esc(t)}</a></li>' for i, t in enumerate(TOPICS[code]))
+    guides = "".join(f'<li><a href="{prefix}{g["slug"]}/">{esc(g["title"])}</a></li>' for g in GUIDES[code])
+    return (f'<h2>{esc(lab["guides"])}</h2>\n<ul class="links">{guides}</ul>\n'
+            f'<h2>{esc(lab["study"])}</h2>\n<ol class="links">{topics}</ol>')
+
+
+def build_study(out, code, bank):
+    """Writes the topic pages and guides for one language; returns their site paths."""
+    lab, d, made = LABELS[code], LANGS[code], []
+    pack = f'<p><a href="{esc(CHECKOUT_URL)}">{esc(lab["pack"])}</a></p>' if CHECKOUT_URL else ""
+
+    def write(slug, title, desc, h1, body):
+        (out / code / slug).mkdir(parents=True)
+        (out / code / slug / "index.html").write_text(SUB.format(
+            lang=code, title=esc(title), desc=esc(desc), canonical=f"{SITE}/{code}/{slug}/", brand=BRAND,
+            home=esc(lab["home"]), h1=esc(h1), body=body, notice=esc(d["notice"]), cta=esc(lab["cta"]),
+            cta_text=esc(lab["cta_text"]), pack=pack, study=study_links(code, "../", bank),
+            disclaimer=esc(d["disclaimer"])), encoding="utf-8")
+        made.append(f"{code}/{slug}/")
+
+    for i, topic in enumerate(TOPICS[code]):
+        points = "".join(f"<li>{esc(p)}</li>" for p in KEY_POINTS[code][i])
+        qs = []
+        for q in (q for q in bank if q["t"] == i + 1):
+            text, *opts, why = q[code]
+            items = "".join(f"<li>{esc(o)}</li>" for o in opts)
+            qs.append(f'<section class="q"><h3>{esc(text)}</h3><ol type="A">{items}</ol>'
+                      f'<p><b>{esc(lab["correct"])}: {"ABC"[q["c"]]}.</b> {esc(why)}</p></section>')
+        body = (f'<p>{esc(lab["topic_intro"].format(n=i + 1, count=SPLIT[i]))}</p>\n'
+                f'<h2>{esc(lab["key"])}</h2>\n<ul>{points}</ul>\n'
+                f'<h2>{esc(lab["questions"])}</h2>\n' + "\n".join(qs))
+        write(topic_slug(code, i), lab["topic_title"].format(topic=topic),
+              lab["topic_desc"].format(topic=topic), lab["topic_h1"].format(n=i + 1, topic=topic), body)
+    for g in GUIDES[code]:
+        body = "\n".join(f"<h2>{esc(h)}</h2>\n<p>{esc(p)}</p>" for h, p in g["sections"])
+        write(g["slug"], g["title"], g["desc"], g["title"], body)
+    return made
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -178,6 +272,11 @@ def build(out: Path):
     out.mkdir(parents=True)
     for name in ("style.css", "app.js", "questions.js"):
         shutil.copy(SRC / name, out / name)
+    bank = load_bank()
+    urls = ["", *[c + "/" for c in LANGS]]
+    for code in LANGS:
+        (out / code).mkdir()
+        urls += build_study(out, code, bank)
     for code, d in LANGS.items():
         ui = dict(d["ui"], topics=TOPICS[code])
         jsonld = {
@@ -199,12 +298,17 @@ def build(out: Path):
             jsonld=json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/"),
             lang_js=json.dumps(code), ui=json.dumps(ui, ensure_ascii=False).replace("</", "<\\/"),
             config=json.dumps({"checkoutUrl": CHECKOUT_URL}),
+            study=study_links(code, "", bank),
         )
-        (out / code).mkdir()
         (out / code / "index.html").write_text(page, encoding="utf-8")
     links = "".join(f'<a href="{c}/" lang="{c}">{esc(v["h1"])}</a>' for c, v in LANGS.items())
     (out / "index.html").write_text(
         INDEX.format(brand=BRAND, links=links, notice=esc(LANGS["en"]["notice"]), disclaimer=esc(LANGS["en"]["disclaimer"])), encoding="utf-8")
+    (out / ".nojekyll").write_text("")
+    (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
