@@ -306,6 +306,8 @@ def build(out: Path):
         INDEX.format(brand=BRAND, links=links, notice=esc(LANGS["en"]["notice"]), disclaimer=esc(LANGS["en"]["disclaimer"])), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
+    # Google Search Console ownership file; removing it drops the verification.
+    (out / "googleddfa3104c16163eb.html").write_text("google-site-verification: googleddfa3104c16163eb.html")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
