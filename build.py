@@ -9,7 +9,7 @@ from pathlib import Path
 SRC = Path(__file__).parent / "src"
 BRAND = "PassVCA"
 # Set to the checkout address once the paid pack is listed; empty shows "coming soon".
-CHECKOUT_URL = ""
+CHECKOUT_URL = "https://walidsharif1.gumroad.com/l/uxjav"
 
 TOPICS = {
     "en": ["Laws and safety rules", "Safety consultation and inspections", "Prevention", "Workplace",
