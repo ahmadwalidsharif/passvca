@@ -10,7 +10,7 @@ from pathlib import Path
 
 SRC = Path(__file__).parent / "src"
 sys.path.insert(0, str(Path(__file__).parent))
-from content import GUIDES, KEY_POINTS, LABELS, SPLIT  # noqa: E402
+from content import EMPLOYER, GUIDES, KEY_POINTS, LABELS, SPLIT  # noqa: E402
 
 SITE = "https://ahmadwalidsharif.github.io/passvca"
 # Public IndexNow key: lets the site tell Bing and other search engines about new pages.
@@ -170,6 +170,7 @@ INDEX = """<!doctype html>
 <p>Choose your language. Wybierz język. Alege limba.</p>
 <p class="notice" role="note">{notice}</p>
 <div class="pick">{links}</div>
+<p><a href="nl/vca-oefenexamens-uitzendbureaus/">Voor werkgevers en uitzendbureaus</a> · <a href="en/vca-practice-for-employers/">For employers and agencies</a></p>
 </main>
 <footer><p>{disclaimer}</p></footer>
 </body>
@@ -262,6 +263,46 @@ def build_study(out, code, bank):
     return made
 
 
+EMP = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="logo" href="../../">{brand}</a></header>
+<main>
+<h1>{h1}</h1>
+{body}
+<div class="cta">{buy}<p><a href="../../">{try_}</a></p></div>
+<p class="notice" role="note">{notice}</p>
+</main>
+<footer><p>{disclaimer}</p></footer>
+</body>
+</html>
+"""
+
+
+def build_employer(out):
+    """Writes the pages for employers and agencies; returns their site paths."""
+    made = []
+    for e in EMPLOYER.values():
+        body = "\n".join(f"<h2>{esc(h)}</h2>\n<p>{esc(p)}</p>" for h, p in e["sections"])
+        buy = f'<a class="btn" href="{esc(CHECKOUT_URL)}?price=149">{esc(e["buy"])}</a>' if CHECKOUT_URL else ""
+        path = out / e["slug"]
+        path.mkdir(parents=True)
+        (path / "index.html").write_text(EMP.format(
+            lang=e["lang"], title=esc(e["title"]), desc=esc(e["desc"]), canonical=f'{SITE}/{e["slug"]}/',
+            brand=BRAND, h1=esc(e["h1"]), body=body, buy=buy, try_=esc(e["try"]), notice=esc(e["notice"]),
+            disclaimer=esc(e["disclaimer"])), encoding="utf-8")
+        made.append(e["slug"] + "/")
+    return made
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -277,6 +318,7 @@ def build(out: Path):
     for code in LANGS:
         (out / code).mkdir()
         urls += build_study(out, code, bank)
+    urls += build_employer(out)
     for code, d in LANGS.items():
         ui = dict(d["ui"], topics=TOPICS[code])
         jsonld = {

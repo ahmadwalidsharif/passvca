@@ -288,3 +288,39 @@ GUIDES = {
          ]},
     ],
 }
+
+# Pages for employers and staffing agencies (company licence).
+EMPLOYER = {
+    "nl": {
+        "slug": "nl/vca-oefenexamens-uitzendbureaus", "lang": "nl",
+        "title": "VCA-oefenexamens in het Pools en Roemeens voor uw medewerkers | PassVCA",
+        "desc": "Laat uw Poolse en Roemeense medewerkers oefenen voor het VCA Basis examen in hun eigen taal. 240 oefenvragen met uitleg, werkt op de telefoon. Bedrijfslicentie voor €149.",
+        "h1": "VCA-oefenexamens in het Pools en Roemeens voor uw medewerkers",
+        "sections": [
+            ("Minder herexamens", "Een VCA Basis examen kost al gauw 90 tot 105 euro per kandidaat, plus een verloren werkdag. Wie zakt, moet opnieuw. Medewerkers die vooraf volledige proefexamens maken in hun eigen taal, weten wat er gevraagd wordt en waar ze nog moeten bijleren."),
+            ("Wat u krijgt", "Zes volledige oefenexamens van 40 vragen: één gratis op deze site en vijf in het pakket, samen 240 vragen. Elke vraag heeft een korte uitleg in het Pools, Roemeens of Engels. De opzet volgt het echte examen: 60 minuten, dezelfde verdeling over de 12 onderwerpen en 65% om te slagen, met na afloop een score per onderwerp."),
+            ("Werkt op elke telefoon", "Het pakket bestaat uit één bestand per taal. Uw medewerkers openen het op hun telefoon of computer, ook zonder internet. Er is geen account of app nodig."),
+            ("Bedrijfslicentie: €149", "Voor €149 eenmalig mag u de bestanden delen met alle medewerkers en uitzendkrachten van uw eigen bedrijf, zonder limiet op het aantal. Ter vergelijking: e-learning in het Pools kost bij opleiders vanaf ongeveer 59 euro per persoon."),
+            ("Eerst proberen", "Laat een medewerker het gratis oefenexamen maken in het Pools, Roemeens of Engels. Zo ziet u precies wat u koopt."),
+        ],
+        "buy": "Koop de bedrijfslicentie voor €149", "try": "Bekijk het gratis oefenexamen",
+        "notice": "Onofficieel oefenmateriaal. De vragen zijn door ons zelf geschreven op basis van de openbare examenonderwerpen en zijn niet beoordeeld door een VCA-docent. Het is een aanvulling op een cursus, geen vervanging.",
+        "disclaimer": "PassVCA is een onafhankelijk hulpmiddel. Het is niet verbonden aan SSVV, de eigenaar van het VCA-stelsel, of aan een examencentrum. Slagen voor een oefenexamen garandeert niet dat iemand slaagt voor het officiële examen.",
+    },
+    "en": {
+        "slug": "en/vca-practice-for-employers", "lang": "en",
+        "title": "VCA practice exams in Polish and Romanian for your workers | PassVCA",
+        "desc": "Let your Polish and Romanian workers practise for the VCA Basis exam in their own language. 240 practice questions with explanations, works on a phone. Company licence for €149.",
+        "h1": "VCA practice exams in Polish and Romanian for your workers",
+        "sections": [
+            ("Fewer retakes", "A VCA Basis exam costs roughly 90 to 105 euros per candidate, plus a lost working day. Anyone who fails has to sit it again. Workers who take full mock exams in their own language first know what is asked and what they still need to learn."),
+            ("What you get", "Six full practice exams of 40 questions: one free on this site and five in the pack, 240 questions in total. Every question has a short explanation in Polish, Romanian or English. The format follows the real exam: 60 minutes, the same split over the 12 topics and 65% to pass, with a score per topic at the end."),
+            ("Works on any phone", "The pack is one file per language. Your workers open it on their phone or computer, also without internet. No account or app is needed."),
+            ("Company licence: €149", "For a single payment of €149 you may share the files with all employees and agency workers of your own company, with no limit on numbers. For comparison, e-learning in Polish costs from about 59 euros per person at training providers."),
+            ("Try it first", "Have one worker take the free practice exam in Polish, Romanian or English. That shows you exactly what you are buying."),
+        ],
+        "buy": "Buy the company licence for €149", "try": "See the free practice exam",
+        "notice": "Unofficial practice material. The questions are our own, written from the public exam topics, and have not been reviewed by a VCA trainer. It supports a course and does not replace one.",
+        "disclaimer": "PassVCA is an independent study aid. It is not connected to SSVV, the owner of the VCA scheme, or to any exam centre. Passing a practice exam does not guarantee passing the official exam.",
+    },
+}
