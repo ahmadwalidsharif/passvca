@@ -59,3 +59,9 @@ footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margi
 .q { border-top: 1px solid #ddd; padding: .6rem 0; }
 .q h3 { font-size: 1.05rem; margin: .4rem 0; }
 .cta { margin: 1.5rem 0; }
+
+/* Two-column fact tables in the guides */
+table.facts { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; }
+table.facts th, table.facts td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid #d9dee5; }
+table.facts th { width: 38%; font-weight: 600; }
+@media (max-width: 480px) { table.facts th, table.facts td { display: block; width: auto; } table.facts th { border-bottom: 0; padding-bottom: 0; } }

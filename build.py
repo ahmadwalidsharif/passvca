@@ -11,6 +11,9 @@ from pathlib import Path
 SRC = Path(__file__).parent / "src"
 sys.path.insert(0, str(Path(__file__).parent))
 from content import EMPLOYER, GUIDES, KEY_POINTS, LABELS, SPLIT  # noqa: E402
+from content_extra import EXTRA_GUIDES  # noqa: E402
+
+GUIDES = {code: GUIDES[code] + EXTRA_GUIDES.get(code, []) for code in GUIDES}
 
 SITE = "https://ahmadwalidsharif.github.io/passvca"
 # Public IndexNow key: lets the site tell Bing and other search engines about new pages.
@@ -230,6 +233,16 @@ def study_links(code, prefix, bank):
             f'<h2>{esc(lab["study"])}</h2>\n<ol class="links">{topics}</ol>')
 
 
+def section_html(p):
+    """A guide section body: a paragraph, a bullet list or a two-column table."""
+    if isinstance(p, str):
+        return f"<p>{esc(p)}</p>"
+    if p and isinstance(p[0], (list, tuple)):
+        rows = "".join(f"<tr><th scope=\"row\">{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in p)
+        return f'<table class="facts">{rows}</table>'
+    return "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in p) + "</ul>"
+
+
 def build_study(out, code, bank):
     """Writes the topic pages and guides for one language; returns their site paths."""
     lab, d, made = LABELS[code], LANGS[code], []
@@ -258,7 +271,7 @@ def build_study(out, code, bank):
         write(topic_slug(code, i), lab["topic_title"].format(topic=topic),
               lab["topic_desc"].format(topic=topic), lab["topic_h1"].format(n=i + 1, topic=topic), body)
     for g in GUIDES[code]:
-        body = "\n".join(f"<h2>{esc(h)}</h2>\n<p>{esc(p)}</p>" for h, p in g["sections"])
+        body = "\n".join(f"<h2>{esc(h)}</h2>\n{section_html(p)}" for h, p in g["sections"])
         write(g["slug"], g["title"], g["desc"], g["title"], body)
     return made
 
