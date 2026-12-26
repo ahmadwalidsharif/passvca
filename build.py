@@ -379,6 +379,8 @@ def build(out: Path):
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    # The same list as plain text, a second sitemap format that search engines accept.
+    (out / "sitemap.txt").write_text("".join(f"{SITE}/{u}\n" for u in urls), encoding="utf-8")
 
 
 if __name__ == "__main__":
