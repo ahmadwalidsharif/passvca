@@ -15,11 +15,17 @@ from content_extra import EXTRA_GUIDES  # noqa: E402
 
 from content_extra import _NL  # noqa: E402
 from lang_uk import KEY_POINTS_UK, LABELS_UK, LANG_UK, TOPIC_SLUGS_UK, TOPICS_UK, guides_uk  # noqa: E402
+from lang_tr import KEY_POINTS_TR, LABELS_TR, LANG_TR, TOPIC_SLUGS_TR, TOPICS_TR, guides_tr  # noqa: E402
 
 GUIDES = {code: GUIDES[code] + EXTRA_GUIDES.get(code, []) for code in GUIDES}
 GUIDES["uk"] = guides_uk(_NL)
 LABELS["uk"] = LABELS_UK
 KEY_POINTS["uk"] = KEY_POINTS_UK
+GUIDES["tr"] = guides_tr(_NL)
+LABELS["tr"] = LABELS_TR
+KEY_POINTS["tr"] = KEY_POINTS_TR
+# Languages whose topic page addresses are written out by hand.
+FIXED_TOPIC_SLUGS = {"uk": TOPIC_SLUGS_UK, "tr": TOPIC_SLUGS_TR}
 
 SITE = "https://ahmadwalidsharif.github.io/passvca"
 # Public IndexNow key: lets the site tell Bing and other search engines about new pages.
@@ -43,6 +49,7 @@ TOPICS = {
 }
 
 TOPICS["uk"] = TOPICS_UK
+TOPICS["tr"] = TOPICS_TR
 
 LANGS = {
     "en": {
@@ -229,8 +236,8 @@ def load_bank():
 
 
 def topic_slug(code, i):
-    if code == "uk":
-        return TOPIC_SLUGS_UK[i]
+    if code in FIXED_TOPIC_SLUGS:
+        return FIXED_TOPIC_SLUGS[code][i]
     return "vca-" + slugify(TOPICS[code][i])
 
 
@@ -244,6 +251,7 @@ def study_links(code, prefix, bank):
 
 
 LANGS["uk"] = LANG_UK
+LANGS["tr"] = LANG_TR
 
 
 def section_html(p):
