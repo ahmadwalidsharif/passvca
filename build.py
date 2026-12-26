@@ -28,7 +28,7 @@ KEY_POINTS["tr"] = KEY_POINTS_TR
 # Languages whose topic page addresses are written out by hand.
 FIXED_TOPIC_SLUGS = {"uk": TOPIC_SLUGS_UK, "tr": TOPIC_SLUGS_TR}
 # Later languages: one module lang_<code>.py each, all with the same names.
-MORE_LANGS = ["ru", "bg", "es", "pt", "hu"]
+MORE_LANGS = ["ru", "bg", "es", "pt", "hu", "ar"]
 _MORE = {code: importlib.import_module("lang_" + code) for code in MORE_LANGS}
 for _code, _m in _MORE.items():
     GUIDES[_code] = _m.guides(_NL)
@@ -408,6 +408,12 @@ def build(out: Path):
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    # Right-to-left languages: mark every page of that language so the browser mirrors the layout.
+    for code, d in LANGS.items():
+        if d.get("dir") == "rtl":
+            for f in (out / code).rglob("index.html"):
+                f.write_text(f.read_text(encoding="utf-8").replace(
+                    f'<html lang="{code}">', f'<html lang="{code}" dir="rtl">', 1), encoding="utf-8")
     # The same list as plain text, a second sitemap format that search engines accept.
     (out / "sitemap.txt").write_text("".join(f"{SITE}/{u}\n" for u in urls), encoding="utf-8")
 
