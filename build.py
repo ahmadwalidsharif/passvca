@@ -13,7 +13,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 from content import EMPLOYER, GUIDES, KEY_POINTS, LABELS, SPLIT  # noqa: E402
 from content_extra import EXTRA_GUIDES  # noqa: E402
 
+from content_extra import _NL  # noqa: E402
+from lang_uk import KEY_POINTS_UK, LABELS_UK, LANG_UK, TOPIC_SLUGS_UK, TOPICS_UK, guides_uk  # noqa: E402
+
 GUIDES = {code: GUIDES[code] + EXTRA_GUIDES.get(code, []) for code in GUIDES}
+GUIDES["uk"] = guides_uk(_NL)
+LABELS["uk"] = LABELS_UK
+KEY_POINTS["uk"] = KEY_POINTS_UK
 
 SITE = "https://ahmadwalidsharif.github.io/passvca"
 # Public IndexNow key: lets the site tell Bing and other search engines about new pages.
@@ -35,6 +41,8 @@ TOPICS = {
            "Substanțe periculoase", "Electricitate și radiații", "Incendiu și explozie", "Accidente",
            "Situații de urgență"],
 }
+
+TOPICS["uk"] = TOPICS_UK
 
 LANGS = {
     "en": {
@@ -221,6 +229,8 @@ def load_bank():
 
 
 def topic_slug(code, i):
+    if code == "uk":
+        return TOPIC_SLUGS_UK[i]
     return "vca-" + slugify(TOPICS[code][i])
 
 
@@ -231,6 +241,9 @@ def study_links(code, prefix, bank):
     guides = "".join(f'<li><a href="{prefix}{g["slug"]}/">{esc(g["title"])}</a></li>' for g in GUIDES[code])
     return (f'<h2>{esc(lab["guides"])}</h2>\n<ul class="links">{guides}</ul>\n'
             f'<h2>{esc(lab["study"])}</h2>\n<ol class="links">{topics}</ol>')
+
+
+LANGS["uk"] = LANG_UK
 
 
 def section_html(p):
