@@ -189,7 +189,7 @@ INDEX = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{brand}: free VCA practice exam in your language</title>
-<meta name="description" content="Free VCA Basis practice exam with explanations in English, Polish and Romanian.">
+<meta name="description" content="Free VCA Basis practice exam with explanations, in 11 languages.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -214,7 +214,7 @@ SUB = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{robots}
 {alternates}
 <link rel="stylesheet" href="../../style.css">
 </head>
@@ -283,17 +283,19 @@ def build_study(out, code, bank):
     lab, d, made = LABELS[code], LANGS[code], []
     pack = f'<p><a href="{esc(CHECKOUT_URL)}">{esc(lab["pack"])}</a></p>' if CHECKOUT_URL else ""
 
-    def write(slug, title, desc, h1, body, same):
+    def write(slug, title, desc, h1, body, same, index=True):
         # `same` maps each language to the address of the same page in that language.
         alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}/{c}/{sl}/">'
                                for c, sl in same.items())
         (out / code / slug).mkdir(parents=True)
         (out / code / slug / "index.html").write_text(SUB.format(
             lang=code, title=esc(title), desc=esc(desc), canonical=f"{SITE}/{code}/{slug}/", brand=BRAND,
-            alternates=alternates, home=esc(lab["home"]), h1=esc(h1), body=body, notice=esc(d["notice"]), cta=esc(lab["cta"]),
+            alternates=alternates, robots=("" if index else '\n<meta name="robots" content="noindex,follow">'), home=esc(lab["home"]), h1=esc(h1), body=body, notice=esc(d["notice"]), cta=esc(lab["cta"]),
             cta_text=esc(lab["cta_text"]), pack=pack, study=study_links(code, "../", bank),
             disclaimer=esc(d["disclaimer"])), encoding="utf-8")
-        made.append(f"{code}/{slug}/")
+        # Short pages stay on the site for learners but are kept out of search engines and the sitemap.
+        if index:
+            made.append(f"{code}/{slug}/")
 
     for i, topic in enumerate(TOPICS[code]):
         points = "".join(f"<li>{esc(p)}</li>" for p in KEY_POINTS[code][i])
@@ -308,7 +310,7 @@ def build_study(out, code, bank):
                 f'<h2>{esc(lab["questions"])}</h2>\n' + "\n".join(qs))
         write(topic_slug(code, i), lab["topic_title"].format(topic=topic),
               lab["topic_desc"].format(topic=topic), lab["topic_h1"].format(n=i + 1, topic=topic), body,
-              {c: topic_slug(c, i) for c in LANGS})
+              {c: topic_slug(c, i) for c in LANGS}, index=len(qs) >= 3)
     for j, g in enumerate(GUIDES[code]):
         body = "\n".join(f"<h2>{esc(h)}</h2>\n{section_html(p)}" for h, p in g["sections"])
         # Every language has the same guides in the same order.
