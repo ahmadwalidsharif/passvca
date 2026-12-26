@@ -215,6 +215,7 @@ SUB = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
+{alternates}
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
@@ -282,11 +283,14 @@ def build_study(out, code, bank):
     lab, d, made = LABELS[code], LANGS[code], []
     pack = f'<p><a href="{esc(CHECKOUT_URL)}">{esc(lab["pack"])}</a></p>' if CHECKOUT_URL else ""
 
-    def write(slug, title, desc, h1, body):
+    def write(slug, title, desc, h1, body, same):
+        # `same` maps each language to the address of the same page in that language.
+        alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}/{c}/{sl}/">'
+                               for c, sl in same.items())
         (out / code / slug).mkdir(parents=True)
         (out / code / slug / "index.html").write_text(SUB.format(
             lang=code, title=esc(title), desc=esc(desc), canonical=f"{SITE}/{code}/{slug}/", brand=BRAND,
-            home=esc(lab["home"]), h1=esc(h1), body=body, notice=esc(d["notice"]), cta=esc(lab["cta"]),
+            alternates=alternates, home=esc(lab["home"]), h1=esc(h1), body=body, notice=esc(d["notice"]), cta=esc(lab["cta"]),
             cta_text=esc(lab["cta_text"]), pack=pack, study=study_links(code, "../", bank),
             disclaimer=esc(d["disclaimer"])), encoding="utf-8")
         made.append(f"{code}/{slug}/")
@@ -303,10 +307,13 @@ def build_study(out, code, bank):
                 f'<h2>{esc(lab["key"])}</h2>\n<ul>{points}</ul>\n'
                 f'<h2>{esc(lab["questions"])}</h2>\n' + "\n".join(qs))
         write(topic_slug(code, i), lab["topic_title"].format(topic=topic),
-              lab["topic_desc"].format(topic=topic), lab["topic_h1"].format(n=i + 1, topic=topic), body)
-    for g in GUIDES[code]:
+              lab["topic_desc"].format(topic=topic), lab["topic_h1"].format(n=i + 1, topic=topic), body,
+              {c: topic_slug(c, i) for c in LANGS})
+    for j, g in enumerate(GUIDES[code]):
         body = "\n".join(f"<h2>{esc(h)}</h2>\n{section_html(p)}" for h, p in g["sections"])
-        write(g["slug"], g["title"], g["desc"], g["title"], body)
+        # Every language has the same guides in the same order.
+        write(g["slug"], g["title"], g["desc"], g["title"], body,
+              {c: GUIDES[c][j]["slug"] for c in LANGS if j < len(GUIDES[c])})
     return made
 
 
@@ -375,7 +382,8 @@ def build(out: Path):
         }
         page = PAGE.format(
             lang=code, title=esc(d["title"]), desc=esc(d["desc"]), brand=BRAND,
-            alternates="\n".join(f'<link rel="alternate" hreflang="{c}" href="../{c}/">' for c in LANGS),
+            alternates="\n".join([f'<link rel="alternate" hreflang="{c}" href="{SITE}/{c}/">' for c in LANGS]
+                                 + [f'<link rel="alternate" hreflang="x-default" href="{SITE}/">']),
             switch="".join(
                 f'<a href="../{c}/" lang="{c}"' + (' aria-current="page"' if c == code else "") + f'>{esc(v["name"])}</a>'
                 for c, v in LANGS.items()),
