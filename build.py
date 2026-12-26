@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static PassVCA site: one page per language plus a language picker."""
 import html
+import importlib
 import json
 import shutil
 import subprocess
@@ -26,6 +27,14 @@ LABELS["tr"] = LABELS_TR
 KEY_POINTS["tr"] = KEY_POINTS_TR
 # Languages whose topic page addresses are written out by hand.
 FIXED_TOPIC_SLUGS = {"uk": TOPIC_SLUGS_UK, "tr": TOPIC_SLUGS_TR}
+# Later languages: one module lang_<code>.py each, all with the same names.
+MORE_LANGS = ["ru"]
+_MORE = {code: importlib.import_module("lang_" + code) for code in MORE_LANGS}
+for _code, _m in _MORE.items():
+    GUIDES[_code] = _m.guides(_NL)
+    LABELS[_code] = _m.LABELS
+    KEY_POINTS[_code] = _m.KEY_POINTS
+    FIXED_TOPIC_SLUGS[_code] = _m.TOPIC_SLUGS
 
 SITE = "https://ahmadwalidsharif.github.io/passvca"
 # Public IndexNow key: lets the site tell Bing and other search engines about new pages.
@@ -50,6 +59,8 @@ TOPICS = {
 
 TOPICS["uk"] = TOPICS_UK
 TOPICS["tr"] = TOPICS_TR
+for _code, _m in _MORE.items():
+    TOPICS[_code] = _m.TOPICS
 
 LANGS = {
     "en": {
@@ -252,6 +263,8 @@ def study_links(code, prefix, bank):
 
 LANGS["uk"] = LANG_UK
 LANGS["tr"] = LANG_TR
+for _code, _m in _MORE.items():
+    LANGS[_code] = _m.LANG
 
 
 def section_html(p):
