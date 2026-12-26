@@ -187,7 +187,7 @@ def guides_tr(nl_words):
              ["Nedir", "Sesli okumalı sınavda bilgisayar her soruyu ve cevapları kulaklıktan okur. İstediğiniz kadar tekrar dinleyebilirsiniz. Sorular ve geçme notu normal sınavdakiyle aynıdır: 40 soru, 26 doğru."],
              ["Daha fazla süre", "60 yerine 75 dakikanız olur."],
              ["Kimler için", "Okumakta zorlananlar içindir; örneğin disleksi, az okul eğitimi veya yavaş okuma nedeniyle."],
-             ["Diller", "Büyük sınav merkezleri sesli okumalı sınavı Türkçe, İngilizce, Lehçe, Rumence, Ukraynaca, Rusça ve Macarca dahil birçok dilde sunar. İstediğiniz tarihte hangi dillerin olduğunu merkeze sorun."],
+             ["Diller", "Büyük sınav merkezleri sesli okumalı sınavı Türkçe, İngilizce, Lehçe, Rumence, Rusça ve Macarca dahil birçok dilde sunar. İstediğiniz tarihte hangi dillerin olduğunu merkeze sorun."],
              ["Nasıl istenir", "Kayıt sırasında işvereninize, büronuza veya merkeze sesli okumalı sınav (Hollandaca: voorleesexamen) istediğinizi söyleyin. Sınav günü bu değiştirilemez."],
              ["Nasıl hazırlanılır", "Normal sınavla aynı: 12 konuyu çalışın ve sonucunuz %65'in belirgin biçimde üzerine çıkana kadar deneme sınavı çözün. Çalışırken soruları sesli okumak yardımcı olur."]]},
         {"slug": "vca-diplomasi-gecerlilik-ve-sicil",
