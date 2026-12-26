@@ -28,7 +28,7 @@ KEY_POINTS["tr"] = KEY_POINTS_TR
 # Languages whose topic page addresses are written out by hand.
 FIXED_TOPIC_SLUGS = {"uk": TOPIC_SLUGS_UK, "tr": TOPIC_SLUGS_TR}
 # Later languages: one module lang_<code>.py each, all with the same names.
-MORE_LANGS = ["ru", "bg"]
+MORE_LANGS = ["ru", "bg", "es"]
 _MORE = {code: importlib.import_module("lang_" + code) for code in MORE_LANGS}
 for _code, _m in _MORE.items():
     GUIDES[_code] = _m.guides(_NL)

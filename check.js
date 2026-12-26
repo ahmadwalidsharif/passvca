@@ -14,7 +14,7 @@ const dist3 = [0, 0, 0];
 Q.forEach((q, i) => {
   assert.ok([0, 1, 2].includes(q.c), 'correct index q' + i);
   dist3[q.c]++;
-  ['en', 'pl', 'ro', 'uk', 'tr', 'ru', 'bg'].forEach(l => {
+  ['en', 'pl', 'ro', 'uk', 'tr', 'ru', 'bg', 'es'].forEach(l => {
     assert.strictEqual(q[l].length, 5, `q${i} ${l} needs 5 strings`);
     q[l].forEach(s => assert.ok(typeof s === 'string' && s.trim().length > 1, `q${i} ${l} empty`));
     assert.strictEqual(new Set(q[l].slice(1, 4)).size, 3, `q${i} ${l} duplicate options`);
@@ -42,7 +42,7 @@ global.document = {
 };
 global.setInterval = () => 1; global.clearInterval = () => {};
 
-for (const lang of ['en', 'pl', 'ro', 'uk', 'tr', 'ru', 'bg']) {
+for (const lang of ['en', 'pl', 'ro', 'uk', 'tr', 'ru', 'bg', 'es']) {
   const page = fs.readFileSync(path.join(dist, lang, 'index.html'), 'utf8');
   const inline = page.match(/<script>(window\.VCA_LANG=.*?)<\/script>/s)[1];
   root.children = [];
