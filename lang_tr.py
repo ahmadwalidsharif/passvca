@@ -37,7 +37,7 @@ LANG_TR = {
         "yourAnswer": "Cevabınız:", "correctAnswer": "Doğru cevap:", "none": "cevap yok",
         "again": "Tekrar dene", "exam": "Deneme sınavı {n}", "otherExams": "Başka bir sınav seç",
         "offerTitle": "5 deneme sınavı daha", "offerText": "Açıklamalı 200 ek soru; indirip telefonunuzda internetsiz kullanabilirsiniz. Şimdilik İngilizce, Lehçe ve Rumence. Tek seferlik 9,90 €.",
-        "offerButton": "5 sınavı 9,90 € karşılığında al", "offerSoon": "Yakında.",
+        "offerButton": "5 sınavı 9,90 € karşılığında al", "offerSoon": "Yakında.", "offerFail": "Henüz geçme notuna ulaşmadınız. Gerçek sınav her girişte yaklaşık 100 € tutar; bu yüzden rahatça geçene kadar çalışın.", "offerPass": "Bu sınavı geçtiniz. Gerçek sınavda başka sorular çıkar; şans olmadığından emin olmak için beş sınav daha çözün.", "offerNote": "Tek ödeme. Hesap yok, abonelik yok.",
     },
 }
 

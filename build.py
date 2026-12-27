@@ -89,7 +89,7 @@ LANGS = {
             "yourAnswer": "Your answer:", "correctAnswer": "Correct answer:", "none": "no answer",
             "again": "Try again", "exam": "Practice exam {n}", "otherExams": "Choose another exam",
             "offerTitle": "5 more practice exams", "offerText": "200 extra questions with explanations in English, as a download you can use on your phone without internet. One payment of €9.90.",
-            "offerButton": "Get the 5 exams for €9.90", "offerSoon": "Available soon.",
+            "offerButton": "Get the 5 exams for €9.90", "offerSoon": "Available soon.", "offerFail": "You have not reached the pass mark yet. The real exam costs around €100 every time you take it, so practise until you pass with room to spare.", "offerPass": "You passed this one. The real exam has different questions, so make sure it was not luck: practise five more exams.", "offerNote": "One payment. No account and no subscription.",
         },
     },
     "pl": {
@@ -118,7 +118,7 @@ LANGS = {
             "yourAnswer": "Twoja odpowiedź:", "correctAnswer": "Poprawna odpowiedź:", "none": "brak odpowiedzi",
             "again": "Spróbuj ponownie", "exam": "Egzamin próbny {n}", "otherExams": "Wybierz inny egzamin",
             "offerTitle": "5 kolejnych egzaminów próbnych", "offerText": "200 dodatkowych pytań z wyjaśnieniami po polsku, do pobrania i używania na telefonie bez internetu. Jednorazowa opłata 9,90 €.",
-            "offerButton": "Kup 5 egzaminów za 9,90 €", "offerSoon": "Dostępne wkrótce.",
+            "offerButton": "Kup 5 egzaminów za 9,90 €", "offerSoon": "Dostępne wkrótce.", "offerFail": "Do progu zaliczenia jeszcze trochę brakuje. Prawdziwy egzamin kosztuje około 100 € za każde podejście, więc ćwicz, aż będziesz zdawać z zapasem.", "offerPass": "Ten egzamin masz zdany. Na prawdziwym egzaminie są inne pytania, więc upewnij się, że to nie przypadek: przećwicz pięć kolejnych egzaminów.", "offerNote": "Jedna opłata. Bez konta i bez abonamentu.",
         },
     },
     "ro": {
@@ -147,7 +147,7 @@ LANGS = {
             "yourAnswer": "Răspunsul tău:", "correctAnswer": "Răspunsul corect:", "none": "fără răspuns",
             "again": "Încearcă din nou", "exam": "Examen de probă {n}", "otherExams": "Alege alt examen",
             "offerTitle": "Încă 5 examene de probă", "offerText": "200 de întrebări în plus, cu explicații în română, de descărcat și folosit pe telefon fără internet. O singură plată de 9,90 €.",
-            "offerButton": "Cumpără cele 5 examene cu 9,90 €", "offerSoon": "Disponibil în curând.",
+            "offerButton": "Cumpără cele 5 examene cu 9,90 €", "offerSoon": "Disponibil în curând.", "offerFail": "Încă nu ai atins pragul de promovare. Examenul real costă în jur de 100 € de fiecare dată când îl dai, așa că exersează până treci cu rezervă.", "offerPass": "Pe acesta l-ai promovat. Examenul real are alte întrebări, așa că asigură-te că nu a fost noroc: exersează încă cinci examene.", "offerNote": "O singură plată. Fără cont și fără abonament.",
         },
     },
 }

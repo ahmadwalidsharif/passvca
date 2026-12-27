@@ -37,7 +37,7 @@ LANG = {
         "yourAnswer": "Tu respuesta:", "correctAnswer": "Respuesta correcta:", "none": "sin respuesta",
         "again": "Intentar de nuevo", "exam": "Examen de práctica {n}", "otherExams": "Elegir otro examen",
         "offerTitle": "5 exámenes de práctica más", "offerText": "200 preguntas adicionales con explicaciones, para descargar y usar en el móvil sin internet. Por ahora en inglés, polaco y rumano. Pago único de 9,90 €.",
-        "offerButton": "Conseguir los 5 exámenes por 9,90 €", "offerSoon": "Próximamente.",
+        "offerButton": "Conseguir los 5 exámenes por 9,90 €", "offerSoon": "Próximamente.", "offerFail": "Todavía no has llegado a la nota de aprobado. El examen real cuesta unos 100 € cada vez que te presentas, así que practica hasta aprobar con margen.", "offerPass": "Este lo has aprobado. El examen real tiene otras preguntas, así que asegúrate de que no fue suerte: practica cinco exámenes más.", "offerNote": "Un solo pago. Sin cuenta y sin suscripción.",
     },
 }
 

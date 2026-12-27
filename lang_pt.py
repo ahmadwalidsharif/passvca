@@ -37,7 +37,7 @@ LANG = {
         "yourAnswer": "A sua resposta:", "correctAnswer": "Resposta certa:", "none": "sem resposta",
         "again": "Tentar de novo", "exam": "Exame de treino {n}", "otherExams": "Escolher outro exame",
         "offerTitle": "Mais 5 exames de treino", "offerText": "200 perguntas adicionais com explicações, para descarregar e usar no telemóvel sem internet. Por agora em inglês, polaco e romeno. Pagamento único de 9,90 €.",
-        "offerButton": "Obter os 5 exames por 9,90 €", "offerSoon": "Em breve.",
+        "offerButton": "Obter os 5 exames por 9,90 €", "offerSoon": "Em breve.", "offerFail": "Ainda não atingiu a nota de aprovação. O exame real custa cerca de 100 € de cada vez que o faz, por isso treine até passar com margem.", "offerPass": "Passou neste. O exame real tem outras perguntas, por isso confirme que não foi sorte: treine mais cinco exames.", "offerNote": "Um único pagamento. Sem conta e sem subscrição.",
     },
 }
 

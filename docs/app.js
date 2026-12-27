@@ -113,7 +113,7 @@
     });
     root.appendChild(el('h3', { text: T.byTopic }));
     root.appendChild(tb);
-    if (!CFG.paid) root.appendChild(offer());
+    if (!CFG.paid) root.appendChild(offer(passed));
     root.appendChild(el('h3', { text: T.review }));
     QUESTIONS.forEach(function (q, i) {
       var d = q[L], a = state.answers[i], ok = a === q.c;
@@ -129,13 +129,17 @@
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function offer() {
+  function offer(passed) {
+    // The first line speaks to the result the learner just got.
+    var lead = passed ? T.offerPass : T.offerFail;
     var box = el('div', { class: 'offer' }, [
       el('h3', { text: T.offerTitle }),
+      lead ? el('p', { class: 'lead', text: lead }) : null,
       el('p', { text: T.offerText })
     ]);
     if (CFG.checkoutUrl) box.appendChild(el('a', { class: 'btn', href: CFG.checkoutUrl, rel: 'noopener', text: T.offerButton }));
     else box.appendChild(el('p', { class: 'soon', text: T.offerSoon }));
+    if (CFG.checkoutUrl && T.offerNote) box.appendChild(el('p', { class: 'note', text: T.offerNote }));
     return box;
   }
 

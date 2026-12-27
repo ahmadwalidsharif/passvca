@@ -37,7 +37,7 @@ LANG = {
         "yourAnswer": "Az Ön válasza:", "correctAnswer": "Helyes válasz:", "none": "nincs válasz",
         "again": "Újrapróbálom", "exam": "{n}. próbavizsga", "otherExams": "Másik vizsga választása",
         "offerTitle": "További 5 próbavizsga", "offerText": "200 további kérdés magyarázattal, letölthető és internet nélkül használható a telefonon. Egyelőre angolul, lengyelül és románul. Egyszeri 9,90 €.",
-        "offerButton": "Az 5 vizsga megszerzése 9,90 €-ért", "offerSoon": "Hamarosan.",
+        "offerButton": "Az 5 vizsga megszerzése 9,90 €-ért", "offerSoon": "Hamarosan.", "offerFail": "Még nem érte el a sikeres vizsgához szükséges eredményt. Az igazi vizsga alkalmanként körülbelül 100 €-ba kerül, ezért gyakoroljon addig, amíg biztosan átmegy.", "offerPass": "Ezen átment. Az igazi vizsgán más kérdések vannak, ezért győződjön meg róla, hogy nem szerencse volt: gyakoroljon még öt vizsgát.", "offerNote": "Egyszeri fizetés. Fiók és előfizetés nélkül.",
     },
 }
 
